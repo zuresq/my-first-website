@@ -83,15 +83,16 @@ if (policeX > playerX) {
     policeX -= 2.5;
 }
 
-   drawCar(policeX, policeY, "blue");
-
-if (nitro) {
+ if (nitro) {
     policeY -= 1.5;
 } else if (policeY < 370) {
     policeY += 1.5;
 }
+
+policeY = Math.max(100, Math.min(370, policeY));
+
+drawCar(policeX, policeY, "blue");
 drawCar(playerX, 450, "red");
-}
 
 document.addEventListener("keydown", function(event) {
 
