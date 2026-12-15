@@ -39,7 +39,8 @@ let policeY = 100;
 let nitro = false;
 let nitroTime = 0;
 let roadPosition = 0;
-
+let ram = false;
+let ramCooldown = 0;
 function drawCar(x, y, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, 40, 70);
@@ -74,15 +75,19 @@ function drawRoad() {
 function draw() {
     drawRoad();
 
-    // Полиция пытается догнать игрока
-   if (policeX < playerX) {
-    policeX += 2.5;
-}
+ // Полиция пытается догнать игрока
+if (ram) {
+    policeY = Math.max(100, policeY - 80);
+    ram = false;
+} else {
+    if (policeX < playerX) {
+        policeX += 2.5;
+    }
 
-if (policeX > playerX) {
-    policeX -= 2.5;
+    if (policeX > playerX) {
+        policeX -= 2.5;
+    }
 }
-
  if (nitro) {
     policeY -= 1.5;
 } else if (policeY < 370) {
@@ -100,7 +105,11 @@ document.addEventListener("keydown", function(event) {
     if (event.code === "Space") {
         nitro = true;
     }
-
+// Таран
+if (event.key.toLowerCase() === "x" && ramCooldown <= 0) {
+    ram = true;
+    ramCooldown = 60;
+}
     // Поворот влево
     if (event.key === "ArrowLeft") {
         playerX -= 20;
