@@ -35,6 +35,7 @@ const ctx = canvas.getContext("2d");
 
 let playerX = 180;
 let policeX = 180;
+let policeY = 100;
 let roadPosition = 0;
 
 function drawCar(x, y, color) {
@@ -80,8 +81,13 @@ function draw() {
         policeX -= 1;
     }
 
-    drawCar(policeX, 100, "blue");
-    drawCar(playerX, 450, "red");
+   drawCar(policeX, policeY, "blue");
+
+if (policeY < 370) {
+    policeY += 0.5;
+}
+
+drawCar(playerX, 450, "red");
 }
 
 document.addEventListener("keydown", function(event) {
