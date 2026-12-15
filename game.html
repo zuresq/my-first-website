@@ -85,10 +85,7 @@ document.addEventListener("keydown", function(event) {
     }
 
     playerX = Math.max(5, Math.min(355, playerX));
-
-    draw();
 });
-
 function gameLoop() {
     draw();
     requestAnimationFrame(gameLoop);
