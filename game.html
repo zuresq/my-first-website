@@ -85,8 +85,10 @@ if (policeX > playerX) {
 
    drawCar(policeX, policeY, "blue");
 
-if (policeY < 370) {
-    policeY += nitro ? 0.3 : 1.5;
+if (nitro) {
+    policeY -= 1.5;
+} else if (policeY < 370) {
+    policeY += 1.5;
 }
 drawCar(playerX, 450, "red");
 }
