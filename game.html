@@ -36,6 +36,8 @@ const ctx = canvas.getContext("2d");
 let playerX = 180;
 let policeX = 180;
 let policeY = 100;
+let nitro = false;
+let nitroTime = 0;
 let roadPosition = 0;
 
 function drawCar(x, y, color) {
@@ -84,28 +86,41 @@ if (policeX > playerX) {
    drawCar(policeX, policeY, "blue");
 
 if (policeY < 370) {
-    policeY += 1.5;
+    policeY += nitro ? 0.3 : 1.5;
 }
-
 drawCar(playerX, 450, "red");
 }
 
 document.addEventListener("keydown", function(event) {
+
+    // Включение нитро
+    if (event.code === "Space") {
+        nitro = true;
+    }
+
+    // Поворот влево
     if (event.key === "ArrowLeft") {
         playerX -= 20;
     }
 
+    // Поворот вправо
     if (event.key === "ArrowRight") {
         playerX += 20;
     }
 
+    // Не даём машине выехать за границы
     playerX = Math.max(5, Math.min(355, playerX));
+
 });
 function gameLoop() {
     draw();
     requestAnimationFrame(gameLoop);
 }
-
+document.addEventListener("keyup", function(event) {
+    if (event.code === "Space") {
+        nitro = false;
+    }
+});
 gameLoop();
 </script>
 
