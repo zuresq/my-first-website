@@ -89,7 +89,12 @@ document.addEventListener("keydown", function(event) {
     draw();
 });
 
-draw();
+function gameLoop() {
+    draw();
+    requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
 </script>
 
 </body>
